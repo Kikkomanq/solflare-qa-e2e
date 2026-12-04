@@ -1,0 +1,27 @@
+export const config: WebdriverIO.Config = {
+    // Run on this machine, not on a remote grid / cloud.
+    runner: 'local',
+    tsConfigPath: './tsconfig.json',
+
+    specs: ['./test/specs/**/*.ts'],
+    maxInstances: 1,
+
+    capabilities: [{ browserName: 'chrome' }],
+
+    logLevel: 'warn',
+
+    baseUrl: 'https://solflare.com',
+    waitforTimeout: 10000,
+
+    framework: 'mocha',
+    mochaOpts: {
+        ui: 'bdd',
+        timeout: 60000,
+    },
+
+    reporters: ['spec'],
+
+    before: async function () {
+        await browser.setWindowSize(1440, 900)
+    },
+}
