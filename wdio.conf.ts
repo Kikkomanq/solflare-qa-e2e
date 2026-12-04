@@ -1,3 +1,6 @@
+import inspector from 'node:inspector'
+const debugging = inspector.url() !== undefined || !!process.env.VSCODE_INSPECTOR_OPTIONS
+
 export const config: WebdriverIO.Config = {
     // Run on this machine, not on a remote grid / cloud.
     runner: 'local',
@@ -16,7 +19,7 @@ export const config: WebdriverIO.Config = {
     framework: 'mocha',
     mochaOpts: {
         ui: 'bdd',
-        timeout: 60000,
+        timeout: debugging ? 60 * 60 * 1000 : 60000,
     },
 
     reporters: ['spec'],
