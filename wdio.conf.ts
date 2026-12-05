@@ -16,6 +16,38 @@ if (!process.env.WDIO_WORKER_ID) {
     rmSync('logs', { recursive: true, force: true })
 }
 
+function cliOption(name: string): string | undefined {
+    const prefix = `--${name}=`
+    const found = process.argv.find((arg) => arg.startsWith(prefix))
+    return found?.slice(prefix.length)
+}
+
+const browserName = cliOption('browser') ?? 'chrome'
+const headless = process.argv.includes('--headless')
+
+
+const browserCapabilities: Record<string, WebdriverIO.Capabilities> = {
+    chrome: {
+        browserName: 'chrome',
+        'goog:chromeOptions': {
+            args: headless ? ['--headless=new'] : [],
+        },
+    },
+    firefox: {
+        browserName: 'firefox',
+        browserVersion: 'stable',
+        'moz:firefoxOptions': {
+            args: headless ? ['-headless'] : [],
+        },
+    },
+}
+
+const capabilities = browserCapabilities[browserName]
+if (!capabilities) {
+    const supported = Object.keys(browserCapabilities).join(', ')
+    throw new Error(`Unknown --browser=${browserName}. Supported: ${supported}`)
+}
+
 const debugging = inspector.url() !== undefined || !!process.env.VSCODE_INSPECTOR_OPTIONS
 
 export const config: WebdriverIO.Config = {
@@ -25,11 +57,12 @@ export const config: WebdriverIO.Config = {
     specs: ['./test/specs/**/*.ts'],
     maxInstances: 1,
 
-    capabilities: [{ browserName: 'chrome' }],
+    capabilities: [capabilities],
 
     logLevel: 'warn',
     logLevels: {
         solflare: 'info',
+        geckodriver: 'error',
     },
 
     outputDir: process.env.CI ? resolve('logs') : undefined,
@@ -53,6 +86,7 @@ export const config: WebdriverIO.Config = {
 
     onPrepare: function () {
         rmSync('allure-results', { recursive: true, force: true })
+        log.info(`Browser: ${browserName}, ${headless ? 'headless' : 'headed (visible window)'}`)
     },
 
     before: async function () {
