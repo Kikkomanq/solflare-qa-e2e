@@ -1,5 +1,6 @@
-import { existsSync } from 'node:fs'
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import inspector from 'node:inspector'
+import allure from '@wdio/allure-reporter'
 
 if (existsSync('.env')) {
     process.loadEnvFile('.env')
@@ -27,9 +28,32 @@ export const config: WebdriverIO.Config = {
         timeout: debugging ? 60 * 60 * 1000 : 60000,
     },
 
-    reporters: ['spec'],
+    reporters: [
+        'spec',
+        ['allure', {
+            outputDir: 'allure-results',
+            disableWebdriverStepsReporting: true,
+        }],
+    ],
+
+    onPrepare: function () {
+        rmSync('allure-results', { recursive: true, force: true })
+    },
 
     before: async function () {
         await browser.setWindowSize(1440, 900)
+    },
+
+    afterTest: async function (test, _context, result) {
+        if (result.passed) return
+
+        mkdirSync('./artifacts', { recursive: true })
+        const fileName = test.title.replace(/[^a-z0-9]+/gi, '_')
+
+        await browser.saveScreenshot(`./artifacts/${fileName}.png`)
+
+        const html = await browser.getPageSource()
+        writeFileSync(`./artifacts/${fileName}.html`, html)
+        allure.addAttachment('Page HTML', html, 'text/html')
     },
 }
