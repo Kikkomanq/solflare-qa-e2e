@@ -61,7 +61,6 @@ describe('Wallet management', () => {
 
         const originalWallet = await ShowHideWalletsPage.getWalletAddress(0)
 
-        // step() returns what its function returns.
         const addedWallets = await step('Step 13: Select the 3rd and 4th list item', async () => {
             await ShowHideWalletsPage.selectItem(2)
             await ShowHideWalletsPage.selectItem(3)

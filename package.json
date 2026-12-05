@@ -11,10 +11,13 @@
     "test:firefox": "wdio run ./wdio.conf.ts --browser=firefox",
     "test:headless": "wdio run ./wdio.conf.ts --headless",
     "test:firefox:headless": "wdio run ./wdio.conf.ts --browser=firefox --headless",
+    "test:api": "mocha --config .mocharc.api.json",
     "report": "allure generate allure-results --clean && allure open allure-report",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.11",
     "@wdio/allure-reporter": "^10.2.0",
     "@wdio/cli": "^10.1.0",
@@ -24,6 +27,12 @@
     "@wdio/mocha-framework": "^10.1.0",
     "@wdio/spec-reporter": "^10.1.0",
     "allure": "^3.33.0",
+    "allure-js-commons": "^3.16.0",
+    "allure-mocha": "^3.16.0",
+    "axios": "^1.22.0",
+    "chai": "^6.3.0",
+    "mocha": "^11.8.0",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
   "engines": {
