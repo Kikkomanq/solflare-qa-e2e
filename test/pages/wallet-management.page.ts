@@ -18,6 +18,14 @@ class WalletManagementPage extends BasePage {
         await this.btnRecoveryPhraseMenu.click()
         await this.menuShowOrHideWallets.click()
     }
+
+    async getRecoveryPhraseWalletAddresses(): Promise<string[]> {
+        const addresses: string[] = []
+        for (const row of await this.recoveryPhraseWallets) {
+            addresses.push(await this.walletAddressOf(row))
+        }
+        return addresses
+    }
 }
 
 export default new WalletManagementPage()
