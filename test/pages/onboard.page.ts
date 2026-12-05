@@ -18,27 +18,27 @@ class OnboardPage extends BasePage {
     }
 
     async clickGetStarted() {
-        await this.btnGetStarted.click()
+        await this.click(this.btnGetStarted, 'Get started button')
     }
 
     async clickCreateNewWallet() {
-        await this.btnCreateNewWallet.click()
+        await this.click(this.btnCreateNewWallet, 'Create new wallet button')
     }
 
     async enterPassword(password: string) {
-        await this.inputPassword.setValue(password)
+        await this.type(this.inputPassword, password, 'password field', true)
     }
 
     async enterRepeatPassword(password: string) {
-        await this.inputRepeatPassword.setValue(password)
+        await this.type(this.inputRepeatPassword, password, 'repeat password field', true)
     }
 
     async checkTermsAndPrivacy() {
-        await this.checkboxTermsClickArea.click()
+        await this.click(this.checkboxTermsClickArea, 'Terms of Service checkbox')
     }
 
     async clickContinue() {
-        await this.btnContinue.click()
+        await this.click(this.btnContinue, 'Continue button')
     }
 }
 export default new OnboardPage()

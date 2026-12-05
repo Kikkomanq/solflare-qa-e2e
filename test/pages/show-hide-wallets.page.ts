@@ -10,11 +10,11 @@ class ShowHideWalletsPage extends BasePage {
     get btnSave() { return $('[data-testid="btn-save"]') }
 
     async selectItem(index: number) {
-        await this.toggles[index].click()
+        await this.click(this.toggles[index], `toggle of list item #${index + 1}`)
     }
 
     async clickSave() {
-        await this.btnSave.click()
+        await this.click(this.btnSave, 'Save button')
     }
 
     async getWalletAddress(index: number) {

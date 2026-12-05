@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import inspector from 'node:inspector'
 import allure from '@wdio/allure-reporter'
+import { log } from './test/utils/logger.ts'
 
 if (existsSync('.env')) {
     process.loadEnvFile('.env')
@@ -18,6 +19,9 @@ export const config: WebdriverIO.Config = {
     capabilities: [{ browserName: 'chrome' }],
 
     logLevel: 'warn',
+    logLevels: {
+        solflare: 'info',
+    },
 
     baseUrl: 'https://solflare.com',
     waitforTimeout: 10000,
@@ -44,7 +48,14 @@ export const config: WebdriverIO.Config = {
         await browser.setWindowSize(1440, 900)
     },
 
+    beforeTest: function (test) {
+        log.info(`===== START: ${test.title} =====`)
+    },
+
     afterTest: async function (test, _context, result) {
+        const status = result.passed ? 'PASSED' : 'FAILED'
+        log.info(`===== ${status}: ${test.title} (${result.duration} ms) =====`)
+
         if (result.passed) return
 
         mkdirSync('./artifacts', { recursive: true })

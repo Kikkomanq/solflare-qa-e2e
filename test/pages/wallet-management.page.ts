@@ -11,15 +11,15 @@ class WalletManagementPage extends BasePage {
     get recoveryPhraseWalletNames() { return $$(`${this.section} [data-testid="text-wallet-name"]`) }
 
     async clickWalletManagement() {
-        await this.btnAvatar.click()
+        await this.click(this.btnAvatar, 'Wallet management avatar')
     }
 
     async clickRecoveryPhraseThreeDots() {
-        await this.btnRecoveryPhraseMenu.click()
+        await this.click(this.btnRecoveryPhraseMenu, 'Recovery phrase three dots')
     }
 
     async clickShowOrHideWallets() {
-        await this.menuShowOrHideWallets.click()
+        await this.click(this.menuShowOrHideWallets, 'Show or hide wallets menu item')
     }
 
     async getRecoveryPhraseWalletAddresses(): Promise<string[]> {
