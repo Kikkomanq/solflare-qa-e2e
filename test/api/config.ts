@@ -9,3 +9,7 @@ export const NETWORKS = ['mainnet', 'devnet', 'testnet'] as const
 export type Network = (typeof NETWORKS)[number]
 
 export const REQUEST_TIMEOUT_MS = 15_000
+
+export const TOLERANCE = {
+    SAME_RESPONSE: 1e-6,
+} as const

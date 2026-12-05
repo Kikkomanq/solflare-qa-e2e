@@ -11,7 +11,9 @@
     "test:firefox": "wdio run ./wdio.conf.ts --browser=firefox",
     "test:headless": "wdio run ./wdio.conf.ts --headless",
     "test:firefox:headless": "wdio run ./wdio.conf.ts --browser=firefox --headless",
-    "test:api": "mocha --config .mocharc.api.json",
+    "test:api": "npm run clean:results && mocha --config .mocharc.api.json",
+    "test:all": "wdio run ./wdio.conf.ts && mocha --config .mocharc.api.json",
+    "clean:results": "node -e \"require('fs').rmSync('allure-results', { recursive: true, force: true })\"",
     "report": "allure generate allure-results --clean && allure open allure-report",
     "typecheck": "tsc --noEmit"
   },
@@ -31,9 +33,11 @@
     "allure-mocha": "^3.16.0",
     "axios": "^1.22.0",
     "chai": "^6.3.0",
+    "decimal.js": "^10.6.0",
     "mocha": "^11.8.0",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
   },
   "engines": {
     "node": ">=22.19.0"
