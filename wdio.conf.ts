@@ -1,10 +1,19 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import inspector from 'node:inspector'
+import { resolve } from 'node:path'
 import allure from '@wdio/allure-reporter'
-import { log } from './test/utils/logger.ts'
+import { log, startTestLog, getTestLog } from './test/utils/logger.ts'
 
 if (existsSync('.env')) {
     process.loadEnvFile('.env')
+}
+
+if (process.argv.includes('--ci')) {
+    process.env.CI = 'true'
+}
+
+if (!process.env.WDIO_WORKER_ID) {
+    rmSync('logs', { recursive: true, force: true })
 }
 
 const debugging = inspector.url() !== undefined || !!process.env.VSCODE_INSPECTOR_OPTIONS
@@ -22,6 +31,8 @@ export const config: WebdriverIO.Config = {
     logLevels: {
         solflare: 'info',
     },
+
+    outputDir: process.env.CI ? resolve('logs') : undefined,
 
     baseUrl: 'https://solflare.com',
     waitforTimeout: 10000,
@@ -49,6 +60,7 @@ export const config: WebdriverIO.Config = {
     },
 
     beforeTest: function (test) {
+        startTestLog()
         log.info(`===== START: ${test.title} =====`)
     },
 
@@ -66,5 +78,7 @@ export const config: WebdriverIO.Config = {
         const html = await browser.getPageSource()
         writeFileSync(`./artifacts/${fileName}.html`, html)
         allure.addAttachment('Page HTML', html, 'text/html')
+
+        allure.addAttachment('Test log', getTestLog(), 'text/plain')
     },
 }
