@@ -17,17 +17,23 @@ class OnboardPage extends BasePage {
         await super.open('/onboard')
     }
 
-    async startNewWallet() {
+    async clickGetStarted() {
         await this.btnGetStarted.click()
+    }
+
+    async clickCreateNewWallet() {
         await this.btnCreateNewWallet.click()
     }
 
-    async setPassword(password: string) {
+    async enterPassword(password: string) {
         await this.inputPassword.setValue(password)
+    }
+
+    async enterRepeatPassword(password: string) {
         await this.inputRepeatPassword.setValue(password)
     }
 
-    async acceptTerms() {
+    async checkTermsAndPrivacy() {
         await this.checkboxTermsClickArea.click()
     }
 

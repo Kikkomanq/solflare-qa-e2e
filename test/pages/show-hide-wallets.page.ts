@@ -9,7 +9,7 @@ class ShowHideWalletsPage extends BasePage {
 
     get btnSave() { return $('[data-testid="btn-save"]') }
 
-    async switchOn(index: number) {
+    async selectItem(index: number) {
         await this.toggles[index].click()
     }
 

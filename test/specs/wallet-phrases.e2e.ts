@@ -8,28 +8,33 @@ describe('Wallet management', () => {
     it('adds two wallets from the recovery phrase via "Show or hide wallets"', async () => {
         await OnboardPage.open()
 
-        await OnboardPage.startNewWallet()
+        await OnboardPage.clickGetStarted()
+        await OnboardPage.clickCreateNewWallet()
 
-        await OnboardPage.setPassword(PASSWORD)
+        await OnboardPage.enterPassword(PASSWORD)
 
-        await OnboardPage.acceptTerms()
+        await OnboardPage.enterRepeatPassword(PASSWORD)
+
+        await OnboardPage.checkTermsAndPrivacy()
         await expect(OnboardPage.checkboxTerms).toBeSelected()
 
         await OnboardPage.clickContinue()
 
-        await WalletManagementPage.open()
+        await WalletManagementPage.clickWalletManagement()
 
         await expect(WalletManagementPage.recoveryPhraseWalletNames[0]).toHaveText('Main Wallet')
 
-        await WalletManagementPage.openShowOrHideWallets()
+        await WalletManagementPage.clickRecoveryPhraseThreeDots()
+
+        await WalletManagementPage.clickShowOrHideWallets()
 
         await expect(ShowHideWalletsPage.toggles[0]).toBeDisabled()
         await expect(ShowHideWalletsPage.toggles[0]).toHaveAttribute('aria-checked', 'true')
 
         const originalWallet = await ShowHideWalletsPage.getWalletAddress(0)
 
-        await ShowHideWalletsPage.switchOn(2)
-        await ShowHideWalletsPage.switchOn(3)
+        await ShowHideWalletsPage.selectItem(2)
+        await ShowHideWalletsPage.selectItem(3)
         await expect(ShowHideWalletsPage.toggles[2]).toHaveAttribute('aria-checked', 'true')
         await expect(ShowHideWalletsPage.toggles[3]).toHaveAttribute('aria-checked', 'true')
         const addedWallets = [

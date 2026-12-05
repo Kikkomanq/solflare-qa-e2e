@@ -10,12 +10,15 @@ class WalletManagementPage extends BasePage {
     get recoveryPhraseWallets() { return $$(`${this.section} [data-testid^="li-wallets-"]`) }
     get recoveryPhraseWalletNames() { return $$(`${this.section} [data-testid="text-wallet-name"]`) }
 
-    async open() {
+    async clickWalletManagement() {
         await this.btnAvatar.click()
     }
 
-    async openShowOrHideWallets() {
+    async clickRecoveryPhraseThreeDots() {
         await this.btnRecoveryPhraseMenu.click()
+    }
+
+    async clickShowOrHideWallets() {
         await this.menuShowOrHideWallets.click()
     }
 
