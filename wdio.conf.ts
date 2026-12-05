@@ -1,8 +1,13 @@
+import { existsSync } from 'node:fs'
 import inspector from 'node:inspector'
+
+if (existsSync('.env')) {
+    process.loadEnvFile('.env')
+}
+
 const debugging = inspector.url() !== undefined || !!process.env.VSCODE_INSPECTOR_OPTIONS
 
 export const config: WebdriverIO.Config = {
-    // Run on this machine, not on a remote grid / cloud.
     runner: 'local',
     tsConfigPath: './tsconfig.json',
 

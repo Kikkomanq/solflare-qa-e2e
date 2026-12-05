@@ -1,8 +1,7 @@
 import OnboardPage from '../pages/onboard.page.ts'
 import WalletManagementPage from '../pages/wallet-management.page.ts'
 import ShowHideWalletsPage from '../pages/show-hide-wallets.page.ts'
-
-const PASSWORD = 'Qa!Onboarding123'
+import { TEST_PASSWORD } from '../data/test-data.ts'
 
 describe('Wallet management', () => {
     it('adds two wallets from the recovery phrase via "Show or hide wallets"', async () => {
@@ -11,9 +10,9 @@ describe('Wallet management', () => {
         await OnboardPage.clickGetStarted()
         await OnboardPage.clickCreateNewWallet()
 
-        await OnboardPage.enterPassword(PASSWORD)
+        await OnboardPage.enterPassword(TEST_PASSWORD)
 
-        await OnboardPage.enterRepeatPassword(PASSWORD)
+        await OnboardPage.enterRepeatPassword(TEST_PASSWORD)
 
         await OnboardPage.checkTermsAndPrivacy()
         await expect(OnboardPage.checkboxTerms).toBeSelected()
