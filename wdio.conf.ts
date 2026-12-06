@@ -110,6 +110,7 @@ export const config: WebdriverIO.Config = {
     afterTest: async function (test, _context, result) {
         const status = result.passed ? 'PASSED' : 'FAILED'
         log.info(`===== ${status}: ${test.title} (${result.duration} ms) =====`)
+        allure.addAttachment('Test log', getTestLog(), 'text/plain')
 
         if (result.passed) return
 
@@ -121,7 +122,5 @@ export const config: WebdriverIO.Config = {
         const html = await browser.getPageSource()
         writeFileSync(`./artifacts/${fileName}.html`, html)
         allure.addAttachment('Page HTML', html, 'text/html')
-
-        allure.addAttachment('Test log', getTestLog(), 'text/plain')
     },
 }

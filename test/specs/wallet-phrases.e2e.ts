@@ -5,7 +5,7 @@ import ShowHideWalletsPage from '../pages/show-hide-wallets.page.ts'
 import { TEST_PASSWORD } from '../data/test-data.ts'
 
 describe('Wallet management', () => {
-    it('adds two wallets from the recovery phrase via "Show or hide wallets"', async () => {
+    it('Adds two wallets from the recovery phrase via "Show or hide wallets"', async () => {
         await step('Step 1: Go to https://solflare.com/onboard', async () => {
             await OnboardPage.open()
         })
