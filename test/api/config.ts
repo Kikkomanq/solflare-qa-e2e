@@ -12,4 +12,6 @@ export const REQUEST_TIMEOUT_MS = 15_000
 
 export const TOLERANCE = {
     SAME_RESPONSE: 1e-6,
+    CROSS_REQUEST_ABS: 0.01,
+    CROSS_REQUEST_REL: 0.005,
 } as const
