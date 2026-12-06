@@ -1,5 +1,6 @@
 {
   "spec": ["test/api/specs/**/*.spec.ts"],
+  "require": ["test/api/hooks.ts"],
   "node-option": ["import=tsx"],
   "timeout": 30000,
   "reporter": "allure-mocha",

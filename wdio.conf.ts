@@ -102,7 +102,8 @@ export const config: WebdriverIO.Config = {
         await browser.setWindowSize(1440, 900)
     },
 
-    beforeTest: function (test) {
+    beforeTest: async function (test) {
+        await allure.addEpic('UI tests')
         startTestLog()
         log.info(`===== START: ${test.title} =====`)
     },

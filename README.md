@@ -125,6 +125,7 @@ https://wallet-api.solflare.com
 ```text
 wdio.conf.ts                 WebdriverIO configuration
 .mocharc.api.json            Mocha API test configuration
+allurerc.mjs                 Allure report configuration (tree: UI tests / API tests)
 
 test/
 ├── specs/
@@ -141,7 +142,8 @@ test/
 │
 └── api/
     ├── config.ts             Base URL, test addresses, and tolerances
-    ├── client.ts             Axios client with random Bearer UUID
+    ├── client.ts             Axios client with random Bearer UUID, attaches requests/responses to the report
+    ├── hooks.ts              Labels every API test as "API tests" in the report
     ├── endpoints.ts          API endpoint functions
     ├── schemas.ts            Zod response schemas
     ├── money.ts              Exact decimal arithmetic
