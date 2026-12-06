@@ -3,6 +3,7 @@ import inspector from 'node:inspector'
 import { resolve } from 'node:path'
 import allure from '@wdio/allure-reporter'
 import { log, startTestLog, getTestLog } from './test/utils/logger.ts'
+import { MUTATIONS } from './test/utils/mutations.ts'
 
 if (existsSync('.env')) {
     process.loadEnvFile('.env')
@@ -24,6 +25,14 @@ function cliOption(name: string): string | undefined {
 
 const browserName = cliOption('browser') ?? 'chrome'
 const headless = process.argv.includes('--headless')
+
+const mutation = cliOption('mutation')
+if (mutation) {
+    if (!MUTATIONS[mutation]) {
+        throw new Error(`Unknown --mutation=${mutation}. Available: ${Object.keys(MUTATIONS).join(', ')}`)
+    }
+    process.env.MUTATION = mutation
+}
 
 
 const browserCapabilities: Record<string, WebdriverIO.Capabilities> = {

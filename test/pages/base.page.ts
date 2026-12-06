@@ -1,5 +1,6 @@
 import type { ChainablePromiseElement } from 'webdriverio'
 import { log } from '../utils/logger.ts'
+import { injectMutationAfter } from '../utils/mutations.ts'
 
 export default class BasePage {
     async open(path: string) {
@@ -10,6 +11,7 @@ export default class BasePage {
     protected async click(element: ChainablePromiseElement, name: string) {
         log.info(`Click: ${name}`)
         await element.click()
+        await injectMutationAfter(name)
     }
 
     protected async type(element: ChainablePromiseElement, value: string, name: string, secret = false) {

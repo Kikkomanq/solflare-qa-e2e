@@ -16,5 +16,5 @@
     "allowImportingTsExtensions": true,
     "isolatedModules": true
   },
-  "include": ["test/**/*.ts", "wdio*.conf.ts"]
+  "include": ["test/**/*.ts", "scripts/**/*.ts", "wdio*.conf.ts"]
 }

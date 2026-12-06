@@ -13,6 +13,7 @@
     "test:firefox:headless": "wdio run ./wdio.conf.ts --browser=firefox --headless",
     "test:api": "npm run clean:results && mocha --config .mocharc.api.json",
     "test:all": "wdio run ./wdio.conf.ts && mocha --config .mocharc.api.json",
+    "test:mutation": "node scripts/mutation-test.ts",
     "clean:results": "node -e \"require('fs').rmSync('allure-results', { recursive: true, force: true })\"",
     "report": "allure generate allure-results --clean && allure open allure-report",
     "typecheck": "tsc --noEmit"
