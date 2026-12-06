@@ -1,0 +1,54 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - name: UI test (headless Firefox)
+        run: npm run test:ci -- --browser=firefox --headless
+        env:
+          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+
+      - name: API tests
+        if: success() || failure()
+        run: npx mocha --config .mocharc.api.json
+
+      - name: Build Allure report
+        if: always()
+        run: npx allure generate allure-results --clean
+
+      - name: Upload Allure report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: allure-report
+          retention-days: 14
+
+      - name: Upload failure screenshots and logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-artifacts
+          path: |
+            artifacts/
+            logs/

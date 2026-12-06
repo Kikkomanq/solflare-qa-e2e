@@ -268,6 +268,27 @@ Note that this command stops if the UI test fails, so API tests will not run in 
 
 ---
 
+## Continuous integration
+
+GitHub Actions runs `.github/workflows/tests.yml` on every push to `main`, on every pull request, and manually from the **Actions** tab (**Run workflow**).
+
+Steps:
+1. Install dependencies with `npm ci` and run the type check.
+2. Run the UI test in headless Firefox in CI mode, so logs are written to `logs/`.
+3. Run the API tests, even if the UI test failed.
+4. Build one Allure report from both results and upload it as the `allure-report` artifact (kept for 14 days).
+5. If anything failed, also upload `artifacts/` and `logs/` as `failure-artifacts`.
+
+To view a report, open the run in the **Actions** tab, download `allure-report` from **Artifacts**, unzip it and run:
+
+```bash
+npx allure open <path-to-unzipped-allure-report>
+```
+
+Optional: add a `TEST_PASSWORD` repository secret (**Settings → Secrets and variables → Actions**). Without it, each run uses a random password.
+
+---
+
 ## Known limitations
 
 - **Headless Chrome:** Solflare blocks headless Chrome with `403`/`429` responses. Use headless Firefox (`npm run test:firefox:headless`) or a visible Chrome window instead.
