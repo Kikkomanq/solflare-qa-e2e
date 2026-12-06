@@ -104,6 +104,8 @@ export const config: WebdriverIO.Config = {
 
     beforeTest: async function (test) {
         await allure.addEpic('UI tests')
+        await allure.addTag('@smoke')
+        await allure.addTag('@prod')
         startTestLog()
         log.info(`===== START: ${test.title} =====`)
     },
